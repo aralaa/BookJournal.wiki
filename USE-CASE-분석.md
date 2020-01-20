@@ -1,5 +1,5 @@
 # USE CASE Diagram
-![USECASE Diagram](https://user-images.githubusercontent.com/35947974/72708905-11a7ac80-3ba7-11ea-9a35-f08cfcc6f4cb.jpg)
+![USECASE Diagram](https://user-images.githubusercontent.com/35947974/72714642-67358680-3bb2-11ea-81aa-72d1b532835d.jpg)
 
 
 ## 회원가입  
