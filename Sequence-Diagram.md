@@ -1,0 +1,2 @@
+![ClassDiagram](https://user-images.githubusercontent.com/35947974/72731725-9c080480-3bd7-11ea-8723-d53133290931.jpg)
+![SequenceDiagram](https://user-images.githubusercontent.com/35947974/72731751-a924f380-3bd7-11ea-8097-2c21f22e1c6e.jpg)
