@@ -49,12 +49,12 @@ Express는 node.js의 웹 서비스를 만드는데 필요한 기능을 제공�
 * https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html
 
 ## 4. BookJournal REST API
-* 알라딘 API에서 책 검색
 * 로그인
 * 회원가입
+* 회원탈퇴
+* 알라딘 API에서 책 검색
 * 책 추가
 * 책 목록 보기
-* 책 검색
 * 책 삭제
 * 독서노트 추가
 * 독서노트 보기
