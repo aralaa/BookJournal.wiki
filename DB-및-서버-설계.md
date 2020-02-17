@@ -1,5 +1,8 @@
 ## 1. Database ERD
-![image](https://user-images.githubusercontent.com/35947974/74641821-45c9b980-51b5-11ea-8aec-eb86da766d0d.png)    
+![image](https://user-images.githubusercontent.com/35947974/74641821-45c9b980-51b5-11ea-8aec-eb86da766d0d.png) 
+#### 참고사이트   
+* [NoSQL과 SQL](https://siyoon210.tistory.com/130)  
+* [MySQL과 MariaDB](https://sir.kr/cm_free/1489073)
 
 ## 2. Express 웹 서버  
 ### 정의 및 주요기능  
