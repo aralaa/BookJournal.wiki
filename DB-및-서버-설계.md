@@ -1,5 +1,5 @@
 ## 1. Database ERD
-![image](https://user-images.githubusercontent.com/35947974/74641821-45c9b980-51b5-11ea-8aec-eb86da766d0d.png) 
+![bookjounal ERD](https://user-images.githubusercontent.com/35947974/78516331-18cc7700-77f4-11ea-89b2-49592daba75e.png) 
 #### 참고사이트   
 * [NoSQL과 SQL](https://siyoon210.tistory.com/130)  
 * [MySQL과 MariaDB](https://sir.kr/cm_free/1489073)
