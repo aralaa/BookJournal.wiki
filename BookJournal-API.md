@@ -1,91 +1,106 @@
-## 데이터베이스 테이블
-![bookjounal ERD](https://user-images.githubusercontent.com/35947974/78516331-18cc7700-77f4-11ea-89b2-49592daba75e.png)
-## 책장에 책 추가  
+## 목록
+설명 | 경로
+---- | ---- 
+책 추가 | POST /bookjournals/:id
+책 수정 | PUT /bookjournals/:id/books/:isbn
+책 삭제 | DELETE /bookjournals/:id/books/:isbn
+책 보기 | GET /bookjournals/:id/books/:isbn
+메모 추가 | POST /bookjournals/:id/memos/:isbn
+메모 수정 | PUT /bookjournals/:id/memos/:isbn
+메모 삭제 | DELETE /bookjournals/:id/memos/:isbn
+메모 보기 | GET /bookjournals/:id/memos/:isbn
+
+## 책 추가  
 **Request**  
 ```
-POST /bookjounal/:userId
+POST /bookjournals/:id
 ```
-키 | 설명 | 필수 | 타입
+키 | 설명 | 타입 | 필수
 ---- | ---- | ----- | ----
-user_id | 유저 아이디 | O | String
-isbn | ISBN | O | string
-title | 책 제목 | O | string
-author | 작가 | O | string
-cover | 책 표지 | O | string
-state | 독서 상태 | O | int
-grade | 별점 | X | int
-startDate | 책 읽기 시작한 날짜 | X | date
-endDate | 완독 날짜 | X | date
+isbn | ISBN | string | O
+title | 책 제목 | string | O
+author | 책 저자 | string | O
+cover | 책 표지 |string | O
+state | 독서 상태 | int | O
+grade | 별점 | int | X
+start_date | 읽기 시작한 날짜 | date | X
+end_date | 완독 날짜 |date | X
 
 독서상태 : 1(읽음) or 2(읽는 중) or 3(읽을 책) 
-
-## 책에 리뷰 작성
-**Request** 
-```
-POST /bookjounal/:userId/review
-```
-키 | 설명 | 필수 | 타입
----- | ---- | ----- | ----
-user_id | 유저 아이디 | O | string
-isbn | ISBN | O | string
-review | 책에 대한 리뷰 | O | string
-release | 공개여부 | O | string
 
 ## 책 수정
 **Request**
 ```
-PUT /bookjounal/:userId/:isbn
+PUT /bookjournals/:id/books/:isbn
 ```
-키 | 설명 | 필수 | 타입
+키 | 설명 | 타입 | 필수
 ---- | ---- | ----- | ----
-user_id | 유저 아이디 | O | string
-isbn | ISBN | O | string
-state | 독서 상태 | X | int
-grade | 별점 | X | int
-startDate | 읽기 시작한 날짜 | X | date
-endDate | 완독 날짜 | X | date
-review | 책에 대한 리뷰 | X | string
-release | 공개여부 | X | string
+state | 독서 상태 | int | X
+grade | 별점 | int | X
+start_date | 읽기 시작한 날짜 | date | X
+end_date | 완독 날짜 |date | X
 
-## 책장의 책 삭제
+## 책 삭제
 **Request**
 ```
-DELETE /bookjounal/:userId/:isbn
+DELETE /bookjournals/:id/books/:isbn
 ```
-키 | 설명 | 필수 | 타입
----- | ---- | ----- | ----
-user_id | 유저 아이디 | O | string
-isbn | ISBN | O | string
 
-## 책의 리뷰 삭제
+## 책 검색 / 리스트 보기
 **Request**
 ```
-DELETE /bookjounal/:userId/review
+GET /bookjournals/:id/books/:isbn
 ```
-키 | 설명 | 필수 | 타입
----- | ---- | ----- | ----
-user_id | 유저 아이디 | O | string
-isbn | ISBN | O | string
-
-## 책장 보기 / 책장에서 책 검색 / 책 상세 보기
-**Request**
-```
-GET /:userId
-```
-키 | 설명 | 필수 | 타입
----- | ---- | ----- | ----
-user_id | 유저 아이디 | O | string
-isbn | ISBN | O | string
-
 **Response**
 키 | 설명 | 타입
 ---- | ---- | ----
 title | 책 제목 | string
-author | 작가 | string
-cover | 책 표지 | string
+author | 책 저자 | string
+cover | 책 표지 |string
+state | 독서 상태 | int
 grade | 별점 | int
-startDate | 읽기 시작한 날짜 | date
-endDate | 완독 날짜 | date
-review | 책에 대한 리뷰 | string
-release | 공개여부 | string
-reg_date | 리뷰 작성일 | date
+start_date | 읽기 시작한 날짜 | date
+end_date | 완독 날짜 |date
+
+## 메모 추가
+**Request** 
+```
+POST /bookjournals/:id/memos/:isbn
+```
+키 | 설명 | 타입 | 필수
+---- | ---- | ----- | ----
+memo | 책 메모|string | O
+release | 공개여부 | int | O
+reg_date | 메모 등록일 | date | O
+
+## 메모 수정
+**Request**
+```
+PUT /bookjournals/:id/memos/:isbn
+```
+키 | 설명 | 타입 | 필수
+---- | ---- | ----- | ----
+memo | 책 메모|string | O
+release | 공개여부 | int | O
+reg_date | 메모 등록일 | date | O
+
+## 메모 삭제
+**Request**
+```
+DELETE /bookjournals/:id/memos/:isbn
+```
+
+## 메모 보기 / 메모 검색
+**Request**
+```
+GET /bookjournals/:id/memos/:isbn
+```
+**Response**
+키 | 설명 | 타입
+---- | ---- | ----
+title | 책 제목 | string
+author | 책 저자 | string
+cover | 책 표지 |string
+memo | 책 메모|string
+release | 공개여부 | int
+reg_date | 메모 등록일 | date
